@@ -1,0 +1,11 @@
+keyboard
+pyperclip
+pystray
+pillow
+requests
+psutil
+
+[dev]
+pytest
+black
+mypy

@@ -1,0 +1,111 @@
+Metadata-Version: 2.4
+Name: clipmind
+Version: 1.0.0
+Summary: Windows desktop app to capture clipboard snippets with global hotkeys, tray, and LLM integration
+Author-email: ClipMind <clipmind@example.com>
+License: MIT
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+Requires-Dist: keyboard
+Requires-Dist: pyperclip
+Requires-Dist: pystray
+Requires-Dist: pillow
+Requires-Dist: requests
+Requires-Dist: psutil
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: black; extra == "dev"
+Requires-Dist: mypy; extra == "dev"
+
+# ClipMind
+
+A Windows desktop application for capturing clipboard snippets with global hotkeys, system tray integration, and optional LLM processing.
+
+## Features
+
+- **Global Hotkeys**: 
+  - `Ctrl+Alt+A`: Start/stop capture session
+  - `Ctrl+Win+C`: Capture current clipboard text
+- **System Tray**: Quick access to all functions
+- **Session Management**: Organize captures into sessions with SQLite persistence
+- **Export Options**: TXT, JSON, Markdown formats
+- **LLM Integration**: Process captures with OpenAI, Anthropic, or Ollama
+- **Template System**: Reusable prompts for LLM processing
+
+## Installation
+
+1. Clone or download this repository
+2. Install dependencies:
+   ```bash
+   pip install -e .
+   ```
+
+## Usage
+
+### Command Line
+```bash
+# Run the application
+python -m clipmind.app
+
+# Or if installed
+clipmind
+```
+
+### Global Hotkeys
+- **Ctrl+Alt+A**: Toggle capture session on/off
+- **Ctrl+Win+C**: Capture current clipboard content (during active session)
+
+### System Tray
+Right-click the system tray icon for quick access to:
+- Show/Hide dock window
+- Open review window
+- Start/stop capture
+- Settings
+- Exit
+
+## Configuration
+
+The application stores data in `%APPDATA%\ClipMind\`:
+- `clipmind.db`: SQLite database with all captures and settings
+- `tray_icon.png`: Generated system tray icon
+
+## LLM Setup
+
+1. Open Settings from the dock or tray menu
+2. Configure your preferred LLM provider:
+   - **OpenAI**: Requires API key
+   - **Anthropic**: Requires API key  
+   - **Ollama**: Local installation (default: http://localhost:11434)
+
+## Requirements
+
+- Windows (for global hotkeys and system tray)
+- Python 3.8+
+- Administrator privileges recommended (for hotkeys in elevated applications)
+
+## Troubleshooting
+
+### Global Hotkeys Not Working
+- Run as Administrator for hotkeys to work in elevated applications
+- If `Ctrl+Win+C` doesn't work, disable Windows Color Filters shortcut:
+  Settings → Accessibility → Color filters → Turn off keyboard shortcut
+
+### System Tray Not Appearing
+- Ensure you have a system tray manager running
+- On WSL/Linux: requires X11/Wayland display and tray manager
+
+## Development
+
+```bash
+# Install development dependencies
+pip install -e .[dev]
+
+# Run tests
+pytest
+
+# Format code
+black clipmind/
+
+# Type checking
+mypy clipmind/
+```

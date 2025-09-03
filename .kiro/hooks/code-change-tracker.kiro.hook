@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "name": "Code Change Documentation",
+  "description": "Monitors changes to source code files in the src/, clipmind/, ui/, services/, and db/ directories (as well as any other codebase directories that exist) and automatically generates update documentation. This documentation includes summaries, file change records, diff highlights, and impact analysis, while also maintaining a changelog.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered",
+    "patterns": [
+      "src/**",
+      "clipmind/**",
+      "ui/**",
+      "services/**",
+      "db/**"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Files have been created, modified, or deleted in the monitored directories (src/, clipmind/, ui/, services/, db/). Please:\n\n1. Create the docs/updates directory if it doesn't exist\n2. Generate a new update file at docs/updates/update_{YYYY-MM-DD_HH-mm-ss}.md using UTC timestamp\n3. Update docs/CHANGELOG.md by prepending a new entry\n\nFor the markdown content, follow this template:\n\n# Update – {ISO_DATETIME_LOCAL}\n**Summary (2–4 sentences):** What changed and why, at a high level.\n\n## Changed Files\n- List the files with one-line descriptions. Group by module (db/, services/, ui/, utils/).\n\n## Diff Highlights (short)\n- For each changed file, include up to 10 lines of relevant diff context or a concise explanation. Do not paste large diffs.\n\n## Impact\n- Breaking changes? Migrations? Hotkeys or UI behavior affected?\n\n## Next Steps / TODOs\n- Actionable follow-ups as bullet points.\n\nImportant constraints:\n- Keep the whole document under ~500 lines\n- Summarize large diffs rather than including them in full\n- Use UTC for filename timestamp but include local time in the document\n- Only modify files in docs/updates/ and docs/CHANGELOG.md\n- Ignore changes to: docs/**, docs/updates/**, .git/**, venv/**, .venv/**, node_modules/**, *.lock, *.log, *.png, *.jpg, *.ico, *.svg, *.db"
+  }
+}
